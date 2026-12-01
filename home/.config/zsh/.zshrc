@@ -65,6 +65,9 @@ alias mv="mv -iv"
 alias cp="cp -riv"
 alias mkdir="mkdir -vp"
 
+# gron (JSON grep)
+alias ungron="gron --ungron"
+
 # Copying
 if [ "$(command -v "xclip")" ]; then
   alias copy="xclip"

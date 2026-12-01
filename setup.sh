@@ -24,7 +24,7 @@ printf "%s \e[4;34m%s\e[0m\n" "I usually install my dependencies via Homebrew: "
 echo "Once you have that, you can install most of the core tools:"
 cat <<EOF
 
-brew install bat bottom carapace git-delta gnu-sed eza fastfetch fd fzf git-lfs go \\
+brew install bat bottom carapace git-delta gnu-sed gron eza fastfetch fd fzf git-lfs go \\
 	jq yq neovim lazygit node pastel ripgrep starship tlrc tree-sitter-cli tuicr zsh-vi-mode zoxide
 git lfs install
 go install mvdan.cc/sh/v3/cmd/shfmt@latest
