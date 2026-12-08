@@ -30,5 +30,6 @@ git lfs install
 go install mvdan.cc/sh/v3/cmd/shfmt@latest
 go install github.com/JanMalch/roar@latest
 go install github.com/JanMalch/snips@latest
+brew install --cask font-jetbrains-mono-nerd-font
 open 'https://rust-lang.org/tools/install/'
 EOF

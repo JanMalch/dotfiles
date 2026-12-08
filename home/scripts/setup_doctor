@@ -72,50 +72,6 @@ include_base_gitconfig() {
 	success "The include.path of the global git config has successfully been overwritten."
 }
 
-# Downloads latest JetBrainsMono Nerd Font
-update_jetbrains_mono() {
-	local fontsdir
-	if [[ "$OSTYPE" == "darwin"* ]]; then
-		# "~/Library/Fonts" for user-only
-		fontsdir="/Library/Fonts"
-	else
-		fontsdir="$HOME/.fonts"
-	fi
-
-	if [ ! -d "$fontsdir" ]; then
-		mkdir "$fontsdir"
-	fi
-	local url_cache="$fontsdir/.jetbrainsmono.nerdfont.txt"
-	local installed_zip_url
-	local latest_zip_url
-	installed_zip_url=$([ -f "$url_cache" ] && cat "$url_cache" || echo "")
-	latest_zip_url="$(curl -s "https://api.github.com/repos/ryanoasis/nerd-fonts/releases/latest" |
-		jq -r '.assets[] | select(.name == "JetBrainsMono.zip") | .browser_download_url')"
-
-	if [[ "$installed_zip_url" == "$latest_zip_url" ]]; then
-		success "Latest JetBrains Mono Nerd Font already stored in $fontsdir/JetBrainsMono"
-	else
-		printf "Updating JetBrainsMono Nerd Font (\e[4;34m%s\e[0m) ...\n" "$latest_zip_url"
-		curl -sS -L -o "$fontsdir/JetBrainsMono.zip" "$latest_zip_url"
-
-		if [ -d "$fontsdir/JetBrainsMono" ]; then
-			rm -r "$fontsdir/JetBrainsMono"
-		fi
-		unzip -q "$fontsdir/JetBrainsMono.zip" -d "$fontsdir/JetBrainsMono"
-		rm "$fontsdir/JetBrainsMono.zip"
-		echo "$latest_zip_url" >"$url_cache"
-		success "JetBrainsMono Nerd Font is stored in $fontsdir/JetBrainsMono"
-
-		if [[ "$OSTYPE" == "darwin"* ]]; then
-			success "JetBrainsMono Nerd Font is available for system-wide use"
-		elif [ "$(command -v fc-cache)" ]; then
-			fc-cache -vf >/dev/null
-		else
-			warning "Cannot auto-install the font on this platform"
-		fi
-	fi
-}
-
 echo "  ___      _               ___          _           "
 echo " / __| ___| |_ _  _ _ __  |   \\ ___  __| |_ ___ _ _ "
 echo " \\__ \\/ -_)  _| || | '_ \\ | |) / _ \\/ _|  _/ _ \\ '_|"
@@ -125,7 +81,7 @@ echo
 check_shell
 check_zsh_vi_mode
 include_base_gitconfig
-update_jetbrains_mono
+printf "\e[0;30m%s\e[0m   Do you have a Nerd Font like \e[4;34m%s\e[0m installed?\n" 'Check:' 'https://formulae.brew.sh/cask/font-jetbrains-mono-nerd-font'
 if [ "$(command -v bat)" ]; then
 	printf "\e[0;30mWaiting:\e[0m Building bat cache ...\n"
 	bat cache --build >/dev/null
