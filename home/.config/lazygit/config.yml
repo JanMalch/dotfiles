@@ -9,6 +9,7 @@ git:
       name: raw
 # https://github.com/catppuccin/lazygit/blob/798ad2e75a11766e9ba50e76e59aea6a81eb4866/themes-mergable/macchiato/blue.yml
 gui:
+  switchTabsWithPanelJumpKeys: true
   theme:
     activeBorderColor:
       - "#8aadf4"
