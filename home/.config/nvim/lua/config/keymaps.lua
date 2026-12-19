@@ -38,4 +38,11 @@ vim.keymap.set("n", "<leader>Y", [["+Y]])
 vim.keymap.set("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
 
 -- nvim's built-in undo tree
-vim.keymap.set("n", "<leader>u", function() require("undotree").open(); end, { desc = "Open undo tree" })
+vim.keymap.set("n", "<leader>u", function()
+	require("undotree").open()
+end, { desc = "Open undo tree" })
+
+-- Clear multicursors in normal mode (C-l is for window navigation)
+vim.keymap.set("n", "<esc>", function()
+	vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)
+end, { desc = "Clear multicursors in normal mode" })
