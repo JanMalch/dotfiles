@@ -4,7 +4,6 @@ vim.o.cmdheight = 0
 vim.pack.add({
 	"https://github.com/rachartier/tiny-cmdline.nvim",
 	"https://github.com/romgrk/barbar.nvim",
-	"https://github.com/sitiom/nvim-numbertoggle", -- switch to absolute numbers in insert mode
 	"https://github.com/mluders/comfy-line-numbers.nvim", -- only display left hand numbers
 	"https://github.com/folke/todo-comments.nvim",
 	"https://github.com/folke/twilight.nvim",
